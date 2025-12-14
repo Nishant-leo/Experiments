@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task 4 — Themed Layout (Increased Gap)</title>
+  <style>
+    :root {
+      --color-background-body: #1e1e1e; 
+      --color-background-card: #463f46; 
+      --color-text: #f0f0f0; 
+      --color-link: #96bc62; 
+      --color-link-hover: #dd5d5d;
+      --color-brand: #7958ff; 
+      --color-border: #444444; 
+      --color-shadow: rgba(233, 233, 13, 0.4);
+
+      --spacing-unit: 1rem;
+      --spacing-sm: calc(var(--spacing-unit) * 0.5);
+      --spacing-md: var(--spacing-unit);
+      --spacing-lg: calc(var(--spacing-unit) * 1.5);
+      --spacing-xl: calc(var(--spacing-unit) * 2); 
+      --spacing-xxl: calc(var(--spacing-unit) * 3);
+    }
+
+    [data-theme="light"] {
+        --color-background-body: #ffffff;
+        --color-background-card: #f9f9f9;
+        --color-text: #333333;
+        --color-link: #007bff;
+        --color-link-hover: #0056b3;
+        --color-brand: #5a5a5a;
+        --color-border: #e0e0e0;
+        --color-shadow: rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+      background-color: var(--color-background-body);
+      color: var(--color-text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--color-link);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: var(--color-link-hover);
+    }
+
+    .container {
+      max-width: 1000px; 
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--spacing-xxl); 
+      padding-right: var(--spacing-xxl); 
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--spacing-md);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--color-border);
+    }
+    
+    .brand {
+        color: var(--color-brand);
+        margin: 0;
+    }
+
+    .content {
+      flex: 1; 
+      padding-top: var(--spacing-xl);
+      padding-bottom: var(--spacing-xl);
+    }
+
+    .site-footer {
+      padding-top: var(--spacing-md);
+      padding-bottom: var(--spacing-md);
+      text-align: center;
+      font-size: 0.9em;
+      color: #999;
+      margin-top: auto; 
+      border-top: 1px solid var(--color-border);
+    }
+
+    .card {
+      background-color: var(--color-background-card);
+      border-radius: 8px;
+      padding: var(--spacing-xl);
+      box-shadow: 0 6px 12px var(--color-shadow);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px var(--color-shadow);
+    }
+
+    .intro {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .features {
+      list-style-type: '👉 ';
+      padding: auto;
+    }
+
+    .hero {
+      width: 100%;
+      aspect-ratio: 16/9;   
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 2px;
+      background-color: var(--color-link);
+      color: var(--color-background-body); 
+      font-weight: bold;
+      margin-top: var(--spacing-md);
+      transition: background-color 0.2s;
+    }
+    
+    .btn:hover {
+        background-color: var(--color-link-hover);
+        color: var(--color-background-body);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .theme-toggle {
+        display: flex;
+        align-items: center;
+        background: none;
+        border: none;
+        color: var(--color-text);
+        cursor: pointer;
+        font-size: 1em;
+    }
+    
+    .theme-toggle .track {
+        display: inline-block;
+        width: 80px;
+        height: 20px;
+        background-color: var(--color-border);
+        border-radius: 10px;
+        margin-right: 10px;
+        position: relative;
+        transition: background-color 0.3s;
+    }
+
+    .theme-toggle .thumb {
+        position: absolute;
+        top: 2px;
+        left: 8px;
+        width: 16px;
+        height: 16px;
+        background-color: #fff;
+        border-radius: 50%;
+        transition: transform 0.3s, background-color 0.3s;
+    }
+
+    [data-theme="light"] .theme-toggle .track {
+        background-color: #ccc;
+    }
+    
+    [data-theme="dark"] .theme-toggle .track {
+        background-color: var(--color-link); 
+    }
+
+    [data-theme="dark"] .theme-toggle .thumb {
+        transform: translateX(20px);
+        background-color: #fff; 
+    }
+    
+    .theme-toggle:focus-visible {
+        outline: 2px solid var(--color-link);
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header container">
+    <h1 class="brand">Acme Starter</h1>
+
+    <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme">
+      <span class="track" aria-hidden="true">
+        <span class="thumb"></span>
+      </span>
+      <span class="label">Theme</span>
+    </button>
+  </header>
+  <main class="container content">
+    <section class="intro card">
+      <h2>Beautifully Themed </h2>
+      <p>
+        This page uses <strong>SCSS</strong> for structure (variables, mixins, nesting) and
+        <strong>CSS custom properties</strong> for live theming. Switch themes above.
+      </p>
+      <ul class="features">
+        <li>Design tokens via <code>:root</code> variables</li>
+        <li>Light/Dark with <code>[data-theme]</code> attribute</li>
+        <li>Responsive layout (Grid + Flex)</li>
+      </ul>
+    </section>
+    <section class="grid">
+      <article class="card">
+        <img class="hero" alt="Abstract gradient"
+             src="data:image/webp;base64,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" width='1200' height='800'><defs><linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2300bfff'/><stop offset='1' stop-color='%230056b3'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g1)'/></svg>
+        <h3>Design Tokens</h3>
+        <p>Color, spacing, and typography live in CSS variables and are overridden per theme.</p>
+        <a href="#" class="btn">Read More</a>
+      </article>
+      <article class="card">
+        <img class="hero" alt="Abstract violet"
+             src="https://th.bing.com/th/id/OIP.tGLicnak8EGpubQkKeGMNwHaEK?w=277&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" width='1200' height='800'><defs><linearGradient id='g2' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237958ff'/><stop offset='1' stop-color='%23ff7ad9'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g2)'/></svg>
+        <h3>SCSS Mixins</h3>
+        <p>Use mixins for shadows, rounded corners, and fluid type—compile once, reuse everywhere.</p>
+        <a href="#" class="btn">Docs</a>
+      </article>
+      <article class="card">
+        <img class="hero" alt="Abstract mint"
+             src="https://th.bing.com/th/id/OIP.z2VHCHXGuyThvv4ZHGIbxwHaEK?w=321&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" width='1200' height='800'><defs><linearGradient id='g3' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338c7b8'/><stop offset='1' stop-color='%231997d9'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g3)'/></svg>
+        <h3>Accessible UI</h3>
+        <p>High contrast, focus rings, and large tap targets come standard in this starter.</p>
+        <a href="#" class="btn">Checklist</a>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer container">
+    © <span id="y"></span> Acme Starter
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const storageKey = 'theme-preference';
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    const getThemePreference = () => {
+        // Check localStorage first, then check system preference
+        if (localStorage.getItem(storageKey)) {
+            return localStorage.getItem(storageKey);
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    const setTheme = (theme) => {
+        html.setAttribute('data-theme', theme);
+        themeToggle.setAttribute('aria-pressed', theme === 'dark');
+        localStorage.setItem(storageKey, theme);
+    };
+    const toggleTheme = () => {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(newTheme);
+    };
+
+    setTheme(getThemePreference());
+
+    themeToggle.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>

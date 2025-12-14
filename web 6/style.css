@@ -1,0 +1,106 @@
+:root{
+  --card-bg: #ffffff;
+  --card-border: #007bff;
+  --greet-padding: 1.25rem;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+body {
+  background: linear-gradient(120deg, #c9e8ff 0%, #e6f0ff 100%);
+  transition: background 0.8s ease, background-color 0.8s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1b2330;
+  padding: 2rem 1rem;
+}
+
+.card {
+  border: none;
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 20px rgba(27,35,48,0.08);
+}
+
+h2 {
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+}
+
+.form-control, .form-select {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: none;
+  transition: box-shadow 0.18s ease, transform 0.12s ease;
+}
+.form-control:focus, .form-select:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+}
+
+.greet-box {
+  font-size: 1.25rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(.2,.9,.3,1);
+  border-radius: 12px;
+  display: inline-block;
+  padding: var(--greet-padding);
+  min-height: 3.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.greet-box.show {
+  opacity: 1;
+  transform: translateY(0);
+  background-color: #ffffff;
+  border-left: 6px solid var(--card-border);
+  box-shadow: 0 10px 30px rgba(27,35,48,0.08);
+}
+
+.greet-box .name {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.mood-happy {
+  background: linear-gradient(120deg, #ffeff5 0%, #ffdbe6 100%) !important;
+}
+
+.mood-sad {
+  background: linear-gradient(120deg, #e9f0fb 0%, #d7e3f2 100%) !important;
+}
+
+.mood-excited {
+  background: linear-gradient(120deg, #fffcea 0%, #fff7c2 100%) !important;
+}
+
+.mood-tired {
+  background: linear-gradient(120deg, #f3efff 0%, #e6d6ff 100%) !important;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 1.75rem;
+  }
+  .greet-box {
+    font-size: 1.4rem;
+    min-height: 4.25rem;
+  }
+}

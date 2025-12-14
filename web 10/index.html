@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Task Manager</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #4b0082);
+        color: white;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: 40px auto;
+        background: #ffffff10;
+        padding: 25px;
+        border-radius: 18px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 20px #00000050;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    #quoteBox {
+        text-align: center;
+        background: #ffffff20;
+        padding: 15px;
+        border-left: 5px solid #ffeb3b;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        font-style: italic;
+        font-size: 15px;
+        color: #fff9c4;
+    }
+
+    .input-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        font-size: 15px;
+    }
+
+    button {
+        background: #ffca28;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffb300;
+    }
+
+    #taskList {
+        padding: 0;
+        margin-top: 15px;
+    }
+
+    li {
+        list-style: none;
+        background: #ffffff20;
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: fadeIn 0.4s ease;
+        box-shadow: 0 0 8px #00000040;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .taskText {
+        flex: 1;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .deleteBtn {
+        background: red;
+        border: none;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .deleteBtn:hover {
+        background: darkred;
+    }
+
+    .checkbox {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: #00e676;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>✨ Creative Task Manager</h1>
+
+    <div id="quoteBox">Loading quote...</div>
+
+    <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Add a task...">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+// Save tasks
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+// Add task
+function addTask() {
+    let text = document.getElementById("taskInput").value.trim();
+    if (text === "") return alert("Task cannot be empty");
+    
+    tasks.push({ text, completed: false });
+    saveTasks();
+    document.getElementById("taskInput").value = "";
+    renderTasks();
+}
+
+// Toggle completed
+function toggleTask(i) {
+    tasks[i].completed = !tasks[i].completed;
+    saveTasks();
+    renderTasks();
+}
+
+// Delete task
+function deleteTask(i) {
+    tasks.splice(i, 1);
+    saveTasks();
+    renderTasks();
+}
+
+// Render UI
+function renderTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, i) => {
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            <input type="checkbox" class="checkbox" ${task.completed ? "checked" : ""} onchange="toggleTask(${i})">
+            <span class="taskText" style="text-decoration:${task.completed ? "line-through" : "none"}">${task.text}</span>
+            <button class="deleteBtn" onclick="deleteTask(${i})">x</button>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+// Fetch quote with error handling
+async function loadQuote() {
+    try {
+        let res = await fetch("https://api.quotable.io/random");
+        if (!res.ok) throw new Error("Failed to load quote");
+
+        let data = await res.json();
+        document.getElementById("quoteBox").textContent = `"${data.content}"`;
+    }
+    catch (err) {
+        document.getElementById("quoteBox").textContent = "Could not load quote 😔";
+    }
+}
+
+// Initial load
+renderTasks();
+loadQuote();
+</script>
+
+</body>
+</html>
